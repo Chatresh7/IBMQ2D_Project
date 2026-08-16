@@ -1,0 +1,9 @@
+metric,value
+Total Tickets,8469.0
+Closed Tickets,2769.0
+Invalid Timestamp Sequences,1365.0
+Invalid Timestamp Rate (%),16.12
+Valid Service Duration Records,1404.0
+Closed Ticket Duration Coverage (%),50.7
+CSAT Records,2769.0
+Tickets with First Response,5650.0

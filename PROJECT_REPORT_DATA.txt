@@ -1,0 +1,581 @@
+================================================================================
+        CUSTOMER SUPPORT ANALYTICS HUB — COMPLETE PROJECT REPORT DATA
+        UG Level 3 | Data Science & Business Intelligence
+        Problem Statement #26
+================================================================================
+
+--------------------------------------------------------------------------------
+SECTION 1: PROJECT OVERVIEW
+--------------------------------------------------------------------------------
+
+Project Title     : Customer Support Analytics & Service Intelligence Hub
+Short Name        : Customer Support Analytics Hub
+Problem Statement : Problem Statement #26 — Telecom Customer Support Service Quality Analytics
+Academic Level    : Undergraduate Level 3
+Domain            : Data Science & Business Intelligence (BI)
+
+Project Description:
+This project involves the design, data engineering, and interactive dashboard
+development of a Customer Support Analytics Hub. The goal is to derive
+actionable service-quality insights from a Customer Support Ticket Dataset
+sourced from the telecom/consumer-electronics domain. The dashboard enables
+stakeholders to monitor support operations, diagnose service quality, analyze
+customer behavior, and make data-driven operational decisions.
+
+The project was built end-to-end:
+  1. Data Engineering & KPI Preparation — Google Colab (Python/Pandas)
+  2. Interactive Dashboard — React.js + Recharts + Vite (web application)
+
+
+--------------------------------------------------------------------------------
+SECTION 2: DATASET INFORMATION
+--------------------------------------------------------------------------------
+
+Dataset Name      : Customer Support Ticket Dataset
+Source            : Public dataset (customer support tickets, telecom/electronics domain)
+Total Records     : 8,469 customer support tickets
+Time Period       : January 2020 – December 2021 (24 months)
+Time Basis        : Date of Purchase (no ticket-creation timestamp available)
+
+Raw Dataset Columns (before processing):
+  - Ticket ID
+  - Customer Name (removed from dashboard — PII)
+  - Customer Email (removed from dashboard — PII)
+  - Customer Age
+  - Customer Gender
+  - Product Purchased
+  - Date of Purchase
+  - Ticket Type
+  - Ticket Subject
+  - Ticket Description
+  - Ticket Status
+  - Resolution
+  - Ticket Priority
+  - Ticket Channel
+  - First Response Time (timestamp)
+  - Time to Resolution (timestamp)
+  - Customer Satisfaction Rating (CSAT — 1 to 5 scale, closed tickets only)
+
+Key Categorical Values in Dataset:
+  Ticket Status    : Open, Closed, Pending Customer Response
+  Ticket Priority  : Low, Medium, High, Critical
+  Ticket Channel   : Chat, Email, Phone, Social Media
+  Ticket Type      : Billing Inquiry, Technical Issue, Cancellation Request,
+                     Product Inquiry, Refund Request
+  Customer Gender  : Male, Female, Other
+
+
+--------------------------------------------------------------------------------
+SECTION 3: DATA ENGINEERING METHODOLOGY
+--------------------------------------------------------------------------------
+
+All data engineering was performed in Google Colab using Python (Pandas, NumPy).
+The following 16-step methodology was applied:
+
+  Step 01 — Data Inspection
+             Initial review of shape, dtypes, sample rows, and column structure.
+
+  Step 02 — Data Quality Audit
+             Identification of nulls, duplicates, type mismatches, and anomalies.
+
+  Step 03 — Datatype Standardization
+             Parsed date/timestamp columns into proper datetime objects.
+             Ensured numeric columns are float/int.
+
+  Step 04 — Text / Categorical Cleaning
+             Stripped whitespace, standardized casing for all categorical fields.
+
+  Step 05 — Missing-Value Analysis
+             Identified which fields have nulls and their proportions.
+             CSAT is only populated for closed tickets — treated as "not available"
+             rather than zero for open/pending tickets.
+
+  Step 06 — Duplicate Checks
+             Verified no duplicate Ticket IDs or exact-duplicate rows.
+
+  Step 07 — Timestamp Validation
+             Validated that First Response Time <= Time to Resolution for all records.
+
+  Step 08 — Invalid Timestamp Handling
+             Identified 1,365 records where Time to Resolution precedes
+             First Response Time (invalid sequences).
+             These records are RETAINED in the dataset but EXCLUDED from all
+             service-duration (response-to-resolution) calculations.
+
+  Step 09 — Numeric Validation
+             Verified satisfaction ratings are within 1–5 range.
+             Validated no negative service-time values in valid records.
+
+  Step 10 — Privacy-Safe Customer IDs
+             Customer names and email addresses were removed.
+             An anonymous numeric customer identifier was generated for
+             repeat-customer detection.
+
+  Step 11 — Time Feature Engineering
+             Extracted: purchase_year, purchase_month, purchase_month_name,
+             purchase_year_month from Date of Purchase.
+
+  Step 12 — Service Feature Engineering
+             Computed response_to_resolution_hours for valid records only.
+             Flagged has_valid_service_duration (1/0) per ticket.
+
+  Step 13 — KPI Engineering
+             Derived binary flags: is_closed, is_open, is_pending_customer_response,
+             has_csat, has_valid_service_duration.
+             Computed all primary KPIs at dataset level.
+
+  Step 14 — Exploratory Data Analysis (EDA)
+             Full breakdown by channel, ticket type, subject, priority, product,
+             customer, and time period.
+
+  Step 15 — Dashboard Data Modeling
+             Generated 20+ pre-aggregated CSV files and a metadata JSON file
+             for efficient dashboard loading.
+
+  Step 16 — Final Quality Assurance
+             Cross-validated all dashboard KPIs against raw-data calculations.
+
+
+--------------------------------------------------------------------------------
+SECTION 4: KEY PERFORMANCE INDICATORS (KPIs) — ACTUAL VALUES
+--------------------------------------------------------------------------------
+
+These are the real computed values from the processed dataset:
+
+  Total Tickets                          : 8,469
+  Closed Tickets                         : 2,769
+  Open Tickets                           : 2,819
+  Pending Customer Response              : 2,881
+  Resolution Rate                        : 32.7%
+
+  Average CSAT (Customer Satisfaction)   : 2.99 / 5
+  High CSAT Rate (score ≥ 4)             : 39.26%
+
+  Average Response-to-Resolution Time    : 7.58 hours
+  Valid Service Duration Records         : 1,404
+  Closed Ticket Duration Coverage        : 50.70%
+
+  Unique Customers                       : 8,320
+  Repeat Customers                       : 139
+  Repeat Customer Rate                   : 1.67%
+
+  High/Critical Priority Tickets         : 4,214 (out of 8,469)
+  Critical Priority Tickets              : 2,129
+  Invalid Timestamp Sequences            : 1,365
+  Invalid Timestamp Rate                 : 16.12%
+
+
+--------------------------------------------------------------------------------
+SECTION 5: SUPPORT CHANNEL PERFORMANCE — ACTUAL DATA
+--------------------------------------------------------------------------------
+
+Channel       | Total Tickets | Avg CSAT | Avg Svc Time | Pending Rate | Resolution Rate
+--------------|---------------|----------|--------------|--------------|----------------
+Chat          |    2,073      |  3.08/5  |   7.50 hrs   |    34.44%    |    32.51%
+Email         |    2,143      |  2.96/5  |   7.62 hrs   |    33.69%    |    33.60%
+Phone         |    2,132      |  2.95/5  |   7.26 hrs   |    33.07%    |    32.41%
+Social Media  |    2,121      |  2.97/5  |   7.91 hrs   |    34.89%    |    32.25%
+
+Key Channel Findings:
+  - Chat has the highest average CSAT (3.08 / 5)
+  - Phone has the lowest average CSAT (2.95 / 5)
+  - Phone is the fastest channel for service resolution (7.26 hrs)
+  - Social Media is the slowest channel (7.91 hrs) with the highest pending rate (34.89%)
+  - All four channels have remarkably similar resolution rates (~32–34%)
+
+
+--------------------------------------------------------------------------------
+SECTION 6: TICKET PRIORITY PERFORMANCE — ACTUAL DATA
+--------------------------------------------------------------------------------
+
+Priority  | Total Tickets | Avg CSAT | Avg Svc Time | Pending Rate | Resolution Rate
+----------|---------------|----------|--------------|--------------|----------------
+Low       |    2,063      |  3.05/5  |   7.95 hrs   |    35.05%    |    31.22%
+Medium    |    2,192      |  2.98/5  |   7.17 hrs   |    35.17%    |    31.66%
+High      |    2,085      |  2.98/5  |   8.07 hrs   |    32.42%    |    33.81%
+Critical  |    2,129      |  2.96/5  |   7.15 hrs   |    33.40%    |    34.10%
+
+Key Priority Findings:
+  - Ticket volumes are near-evenly distributed across all four priority levels (~25% each)
+  - Critical priority has the best resolution rate (34.10%) — possibly due to escalation
+  - Low priority has the highest pending rate (35.05%) — possibly deprioritized
+  - High priority has the slowest service time (8.07 hrs)
+
+
+--------------------------------------------------------------------------------
+SECTION 7: MONTHLY TRENDS — ACTUAL DATA (2020–2021)
+--------------------------------------------------------------------------------
+
+Month     | Total Tickets | Closed | Open | Pending | Avg CSAT | Avg Svc (hrs)
+----------|---------------|--------|------|---------|----------|---------------
+2020-01   |      377      |   127  |  122 |   128   |   2.89   |     7.11
+2020-02   |      376      |   123  |  125 |   128   |   3.11   |     8.18
+2020-03   |      324      |   105  |  114 |   105   |   3.22   |     7.10
+2020-04   |      354      |   123  |  110 |   121   |   3.03   |     7.41
+2020-05   |      322      |    96  |  103 |   123   |   3.08   |     7.74
+2020-06   |      358      |   124  |  106 |   128   |   3.05   |     9.02
+2020-07   |      366      |   119  |  114 |   133   |   3.29   |     7.79
+2020-08   |      327      |    96  |  111 |   120   |   3.00   |     7.46
+2020-09   |      369      |   139  |  104 |   126   |   3.12   |     7.57
+2020-10   |      373      |   120  |  135 |   118   |   2.98   |     8.32
+2020-11   |      340      |    97  |  136 |   107   |   2.70   |     6.66
+2020-12   |      350      |   134  |  106 |   110   |   2.99   |     7.51
+2021-01   |      359      |   122  |  128 |   109   |   3.01   |     6.73
+2021-02   |      339      |   107  |  113 |   119   |   2.68   |     7.11
+2021-03   |      348      |   106  |  127 |   115   |   3.10   |     7.87
+2021-04   |      364      |   114  |  128 |   122   |   3.19   |     7.02
+2021-05   |      379      |   115  |  130 |   134   |   2.97   |     7.00
+2021-06   |      320      |   107  |   96 |   117   |   2.96   |     8.14
+2021-07   |      361      |   126  |  126 |   109   |   2.82   |     7.32
+2021-08   |      364      |   114  |  118 |   132   |   2.80   |     8.18
+2021-09   |      327      |   104  |  117 |   106   |   2.74   |     6.38
+2021-10   |      362      |   115  |  114 |   133   |   2.89   |     8.17
+2021-11   |      364      |   121  |  121 |   122   |   2.96   |     7.85
+2021-12   |      346      |   115  |  115 |   116   |   3.15   |     7.85
+
+Time-Based Key Findings:
+  - Highest monthly ticket volume: May 2021 (379 tickets)
+  - Lowest monthly ticket volume: June 2021 (320 tickets)
+  - Highest observed monthly CSAT: July 2020 (3.29 / 5)
+  - Lowest observed monthly CSAT: February 2021 (2.68 / 5)
+  - CSAT appears slightly higher in the first half of 2020 vs 2021
+  - No single month shows dramatically different volume (range: 320–379)
+
+
+--------------------------------------------------------------------------------
+SECTION 8: KEY BUSINESS INSIGHTS (from EDA)
+--------------------------------------------------------------------------------
+
+CHANNEL INSIGHTS:
+  1. Chat has the best observed average CSAT (3.08 / 5) among support channels.
+  2. Phone has the lowest observed average CSAT (2.95 / 5) among support channels.
+  3. Phone has the fastest observed average service time (7.26 hrs) among channels.
+  4. Social Media has the slowest observed average service time (7.91 hrs).
+  5. Social Media shows the highest observed pending-ticket rate (34.89%).
+
+TICKET TYPE INSIGHTS:
+  6. Billing Inquiry has the highest observed average CSAT (3.03 / 5).
+  7. Refund Request has the lowest observed average CSAT (2.93 / 5).
+  8. Billing Inquiry has the fastest observed service time (7.01 hrs).
+  9. Refund Request has the slowest observed service time (8.12 hrs).
+  10. Cancellation Request has the highest pending rate (35.22%).
+
+PRODUCT INSIGHTS:
+  11. Canon EOS generates the most support tickets (240 tickets).
+  12. Google Pixel has the highest product-level CSAT (3.22 / 5).
+  13. Fitbit Versa Smartwatch has the lowest product-level CSAT (2.54 / 5).
+  14. Amazon Kindle has the fastest service time per product (4.89 hrs).
+  15. LG Washing Machine has the slowest service time per product (10.23 hrs).
+
+TICKET SUBJECT INSIGHTS:
+  16. Installation Support has the highest subject-level CSAT (3.18 / 5).
+  17. Delivery Problem has the lowest subject-level CSAT (2.80 / 5).
+  18. Software Bug has the slowest subject-level service time (8.81 hrs).
+  19. Delivery Problem has the fastest subject-level service time (6.85 hrs).
+
+CUSTOMER INSIGHTS:
+  20. 8,181 customers submitted exactly one ticket (single-ticket customers).
+  21. 139 customers submitted more than one ticket (repeat customers — 1.67%).
+  22. The most-contact single customer submitted 4 tickets.
+
+
+--------------------------------------------------------------------------------
+SECTION 9: DASHBOARD ARCHITECTURE
+--------------------------------------------------------------------------------
+
+Technology Stack:
+  Frontend Framework : React 18.3.1
+  Build Tool         : Vite 5.4
+  Charting Library   : Recharts 2.13
+  CSV Parsing        : PapaParse 5.4
+  Icon Library       : Lucide React 0.424
+  Styling            : Vanilla CSS (custom design system, dark mode)
+  No backend         : 100% client-side, all data pre-processed as CSV/JSON
+
+Project Structure:
+  /src
+    App.jsx                    — Root layout, sidebar navigation, routing
+    index.css                  — Complete design system (CSS custom properties)
+    /pages
+      OverviewPage.jsx         — Executive summary with KPI cards + charts
+      SupportPerformancePage.jsx — Channel performance scorecards + charts
+      IssueAnalysisPage.jsx    — Ticket type, priority, subject analysis + heatmaps
+      ProductAnalyticsPage.jsx — Product-level support analytics
+      TrendsPage.jsx           — Monthly/time-series trend analysis
+      CustomerAnalyticsPage.jsx — Customer behaviour and repeat-customer analytics
+      InsightsPage.jsx         — Curated business insights, filterable by area
+      TicketExplorerPage.jsx   — Searchable ticket-level detail table
+      DataQualityPage.jsx      — Data quality metrics, limitations, methodology
+    /components
+      FilterBar.jsx            — Global filter bar (9 dimensions)
+      DataTable.jsx            — Sortable, paginated data table
+      Heatmap.jsx              — Cross-dimensional heatmap component
+      UIComponents.jsx         — Shared KPICard, SectionTitle, InsightCard, etc.
+    /context
+      DataContext.jsx          — Global data loading (all CSV/JSON via PapaParse)
+      FilterContext.jsx        — Global filter state management
+    /data
+      dataService.js           — Data loading, filtering, KPI computation utilities
+
+  /telecom_support_dashboard_data   — 23 pre-processed CSV/JSON files
+
+
+--------------------------------------------------------------------------------
+SECTION 10: DASHBOARD PAGES — DETAILED DESCRIPTION
+--------------------------------------------------------------------------------
+
+PAGE 1: OVERVIEW (Executive Summary)
+  Purpose: High-level summary of all support operations.
+  KPI Cards displayed:
+    - Total Tickets (8,469)
+    - Closed Tickets (2,769) + resolution rate (32.7%)
+    - Pending Customer Response (2,881) + % of total
+    - Average CSAT (2.99 / 5)
+    - Avg Response-to-Resolution (7.58 hrs)
+    - Duration Coverage (50.70%)
+  Charts:
+    - Ticket Status Distribution (donut/pie chart)
+    - Priority Distribution (bar chart)
+    - Ticket Volume by Channel (bar chart)
+    - CSAT Score Distribution (1–5 star bar chart)
+  Special Feature: Premium hero banner branding section at top.
+
+PAGE 2: SUPPORT PERFORMANCE (Channel Analysis)
+  Purpose: Compare performance across Chat, Email, Phone, and Social Media channels.
+  Scorecards: One card per channel showing Total Tickets, Avg CSAT,
+              Avg Service Time, Pending Rate, Resolution Rate, Closed Tickets.
+              Best/worst values highlighted in green/red.
+  Charts:
+    - Average CSAT by Channel (bar chart)
+    - Average Service Time by Channel (bar chart)
+    - Pending Rate by Channel (bar chart)
+    - Resolution Rate by Channel (bar chart)
+  Table: Full channel comparison table with all metrics.
+  Insights: Auto-generated text insights (best/worst channel per metric).
+
+PAGE 3: ISSUE ANALYSIS (Ticket Type & Priority)
+  Purpose: Analyze support load and quality by issue type, priority, and subject.
+  Sections:
+    - Ticket Type performance (bar charts, data table)
+    - Priority Distribution analysis (bar charts)
+    - Ticket Subject performance (top-N subjects)
+    - Heatmaps: Ticket Type × Priority, Ticket Type × Channel
+    - CSAT and Service Time cross-dimensional heatmaps
+
+PAGE 4: PRODUCT ANALYTICS
+  Purpose: Identify which products generate the most tickets and have poorest quality.
+  Content:
+    - All products sorted by ticket volume, CSAT, service time
+    - Charts: Volume by product, CSAT by product, Service time by product
+    - Data table: Full product-level breakdown
+    - Highlights: Canon EOS (most tickets), Google Pixel (best CSAT),
+                  Fitbit Versa (lowest CSAT), LG Washing Machine (slowest service)
+
+PAGE 5: TRENDS (Time-Series Analysis)
+  Purpose: Analyze support patterns over the 24-month period (2020–2021).
+  Charts:
+    - Monthly ticket volume (line/bar chart)
+    - Monthly CSAT trend (line chart)
+    - Monthly service time trend (line chart)
+    - Monthly status breakdown (stacked bar)
+  Findings: Highest volume May 2021, best CSAT July 2020, worst CSAT Feb 2021.
+
+PAGE 6: CUSTOMER ANALYTICS
+  Purpose: Understand customer behavior and repeat-contact patterns.
+  Content:
+    - Repeat vs single-ticket customer breakdown
+    - Customer gender distribution
+    - CSAT and service time by gender
+    - Repeat customer analysis (139 customers with >1 ticket)
+    - Maximum tickets per customer: 4
+
+PAGE 7: OBSERVED INSIGHTS
+  Purpose: Curated, data-validated business insights with cautious language.
+  Format: Filterable by area (All, Channel, Ticket Type, Product, Subject, Time, Customer)
+  Total Insights: 26 individual data points with metric, entity, value, and interpretation.
+  Note: "No causal claims are made — all observations use cautious language."
+
+PAGE 8: TICKET EXPLORER
+  Purpose: Searchable, paginated, sortable table of individual ticket records.
+  Features: Text search, column sorting, pagination (50 records per page).
+  Data: Uses PII-safe tickets.csv (customer names/emails removed).
+
+PAGE 9: DATA QUALITY & METHODOLOGY
+  Purpose: Transparent documentation of data limitations, quality metrics, and
+           data engineering methodology.
+  KPI Cards: Invalid Timestamp Sequences, Valid Service Duration Records,
+             CSAT Records, Duration Coverage, etc.
+  Limitations: 7 documented dataset limitations.
+  Methodology: 16-step data engineering process (expandable section).
+  Data Tables: Full list of all 20 processed tables with purpose descriptions.
+
+
+--------------------------------------------------------------------------------
+SECTION 11: GLOBAL FILTERS
+--------------------------------------------------------------------------------
+
+The dashboard includes a collapsible global filter bar applied to all pages.
+All 9 filter dimensions operate simultaneously (AND logic):
+
+  1. Purchase Year          — 2020, 2021
+  2. Purchase Month         — January through December
+  3. Ticket Type            — Billing Inquiry, Technical Issue, Cancellation Request,
+                              Product Inquiry, Refund Request
+  4. Ticket Subject         — (multiple subject values)
+  5. Ticket Priority        — Low, Medium, High, Critical
+  6. Ticket Channel         — Chat, Email, Phone, Social Media
+  7. Product Purchased      — (all product names from dataset)
+  8. Ticket Status          — Open, Closed, Pending Customer Response
+  9. Customer Gender        — Male, Female, Other
+
+Filter Behaviour:
+  - When no filters active: pre-aggregated summary CSV data is used (fast)
+  - When any filter applied: filters are applied to raw tickets.csv in-browser
+  - Active filter count shown as badge on the Filters button
+  - Individual filters can be removed via active-filter tags
+
+
+--------------------------------------------------------------------------------
+SECTION 12: DATA QUALITY METRICS
+--------------------------------------------------------------------------------
+
+  Metric                                    | Value
+  ------------------------------------------|--------
+  Total Tickets                             | 8,469
+  Closed Tickets                            | 2,769
+  Open Tickets                              | 2,819
+  Pending Customer Response                 | 2,881
+  Invalid Timestamp Sequences               | 1,365
+  Invalid Timestamp Rate                    | 16.12%
+  Valid Service Duration Records            | 1,404
+  Closed Ticket Duration Coverage           | 50.70%
+  CSAT Records (closed tickets with rating) | 2,769
+  Tickets with First Response timestamp     | 8,469 (all)
+  Unique Customers                          | 8,320
+
+Data Limitations (documented in dashboard):
+  1. No agent identifier — agent-level performance cannot be calculated.
+  2. No ticket-created timestamp — trends are based on Date of Purchase.
+  3. 1,365 invalid timestamp sequences — resolution timestamps precede
+     first-response timestamps in these records.
+  4. 1,404 valid service-time records — response-to-resolution duration
+     is only available for this subset.
+  5. 50.70% closed-ticket service-time coverage — average service time
+     does not represent all closed tickets.
+  6. CSAT is available only for closed tickets — missing CSAT is not
+     treated as zero.
+  7. Customer PII (names, emails) has been removed from dashboard-facing data.
+
+
+--------------------------------------------------------------------------------
+SECTION 13: PRE-PROCESSED DATA FILES GENERATED
+--------------------------------------------------------------------------------
+
+File Name                       | Purpose
+--------------------------------|-------------------------------------------------
+tickets.csv                     | PII-safe ticket-level data for Ticket Explorer
+kpi_summary.csv                 | Primary dashboard KPI values
+channel_performance.csv         | Support channel performance metrics
+ticket_type_performance.csv     | Ticket-type/issue performance metrics
+priority_performance.csv        | Priority-level performance metrics
+product_performance.csv         | Product-level support performance
+subject_performance.csv         | Detailed ticket-subject performance
+monthly_trends.csv              | Monthly trends (based on purchase date)
+csat_analysis.csv               | Customer satisfaction rating distribution
+service_time_analysis.csv       | Response-to-resolution duration distribution
+ticket_type_priority.csv        | Ticket type × priority heatmap data
+ticket_type_channel.csv         | Ticket type × support channel heatmap data
+ticket_type_channel_csat.csv    | Avg CSAT by ticket type and channel
+ticket_type_channel_service.csv | Avg service time by ticket type and channel
+customer_summary.csv            | Anonymized customer-level analytics
+repeat_customer_summary.csv     | Single-ticket vs repeat-customer summary
+insights.csv                    | Validated business insights from EDA
+data_quality.csv                | Data-quality and coverage indicators
+metadata.json                   | Project metadata and table catalog
+visualization_catalog.csv       | Planned dashboard visualizations
+filter_summary.csv              | Available dashboard filter dimensions
+kpi_cards.csv                   | Primary KPI card definitions
+
+
+--------------------------------------------------------------------------------
+SECTION 14: DESIGN SYSTEM & UI
+--------------------------------------------------------------------------------
+
+Design Philosophy: Premium enterprise dark-mode SaaS dashboard.
+
+Color Palette (CSS custom properties):
+  Background:   #0f1117 (primary), #161822 (secondary), #1a1d2e (cards)
+  Accent:       #6366f1 (indigo/primary), #3b82f6 (blue), #06b6d4 (cyan),
+                #10b981 (emerald), #f59e0b (amber), #f43f5e (rose)
+  Text:         #e8eaf0 (primary), #9ea2b8 (secondary), #6b7094 (tertiary)
+
+Typography: Inter (Google Fonts), -apple-system fallback
+
+Key UI Components:
+  - KPI Cards with coloured top accent bar, hover lift effect
+  - Scorecards for channel/product comparisons (best=green, worst=red)
+  - Interactive bar charts and pie/donut charts via Recharts
+  - Cross-dimensional heatmap tables
+  - Sortable, paginated data tables
+  - Collapsible filter bar (9 filters)
+  - Collapsible/expandable sidebar navigation (54px icon-only collapsed mode)
+  - Global filter state persisted across page navigation
+
+Navigation Structure:
+  Sidebar with 9 pages, collapsible to icon-only mode.
+  Mobile-responsive: sidebar slides in as overlay on small screens.
+  Pages: Overview | Support Performance | Issue Analysis | Product Analytics |
+         Trends | Customer Analytics | Observed Insights | Ticket Explorer |
+         Data Quality
+
+
+--------------------------------------------------------------------------------
+SECTION 15: ACADEMIC / REPORT CONTEXT
+--------------------------------------------------------------------------------
+
+This project demonstrates:
+
+  1. DATA ENGINEERING SKILLS
+     - End-to-end data pipeline from raw CSV to dashboard-ready data
+     - Handling of data quality issues (invalid timestamps, missing values, PII)
+     - Feature engineering (time features, service duration, binary flags)
+     - KPI computation and validation
+
+  2. BUSINESS INTELLIGENCE SKILLS
+     - Translating raw data into actionable KPIs and business insights
+     - Multi-dimensional analysis (channel, product, time, customer, issue type)
+     - Cautious interpretation — correlation vs causation awareness
+     - Dashboard design aligned to stakeholder needs
+
+  3. DATA VISUALIZATION SKILLS
+     - Interactive charts (bar, pie, donut, line, heatmap)
+     - Responsive dashboard layout
+     - Visual hierarchy and effective use of color encoding
+
+  4. SOFTWARE DEVELOPMENT SKILLS
+     - Full-stack React application (no backend required)
+     - Component-based architecture
+     - State management (React Context API)
+     - Performance optimization (pre-aggregated data, in-browser filtering,
+       client-side caching)
+     - Professional UI/UX design
+
+Tools & Technologies Used:
+  - Python (Pandas, NumPy) — Data engineering
+  - Google Colab — Analysis environment
+  - React 18 + Vite 5 — Frontend application
+  - Recharts — Data visualization
+  - PapaParse — CSV parsing in browser
+  - Lucide React — Icon library
+  - Vanilla CSS — Styling (custom design system)
+
+Project Output:
+  - A fully interactive web dashboard
+  - 22+ processed data files
+  - Documented data quality and methodology
+  - 26 data-validated business insights
+
+
+================================================================================
+END OF PROJECT REPORT DATA
+================================================================================

@@ -1,0 +1,96 @@
+{
+    "project": {
+        "name": "Telecom Customer Support Service Quality Analytics Hub",
+        "problem_statement": "Problem 26",
+        "source_dataset_rows": 8469,
+        "generated_by": "Google Colab",
+        "dashboard_platform": "Antigravity"
+    },
+    "important_data_notes": [
+        "The dataset contains no agent identifier, so agent-level scorecards are not supported by the source data.",
+        "Ticket creation timestamp is not available.",
+        "Ticket trends are therefore based on Date of Purchase.",
+        "There are 1365 invalid response/resolution timestamp sequences.",
+        "Invalid timestamp sequences are retained but excluded from service-duration calculations.",
+        "There are 1404 valid response-to-resolution duration records.",
+        "Only 50.70% of closed tickets have a valid response-to-resolution duration.",
+        "CSAT is available only for closed tickets.",
+        "Customer names and emails have been removed from dashboard-facing data."
+    ],
+    "filters": [
+        "purchase_year",
+        "purchase_month_name",
+        "ticket_type",
+        "ticket_subject",
+        "ticket_priority",
+        "ticket_channel",
+        "product_purchased",
+        "ticket_status",
+        "customer_gender"
+    ],
+    "tables": {
+        "tickets.csv": {
+            "purpose": "Dashboard-safe ticket-level detail data."
+        },
+        "kpi_summary.csv": {
+            "purpose": "Primary dashboard KPI values."
+        },
+        "channel_performance.csv": {
+            "purpose": "Support channel performance metrics."
+        },
+        "ticket_type_performance.csv": {
+            "purpose": "Ticket-type/issue performance metrics."
+        },
+        "priority_performance.csv": {
+            "purpose": "Priority-level performance metrics."
+        },
+        "product_performance.csv": {
+            "purpose": "Product-level support performance."
+        },
+        "subject_performance.csv": {
+            "purpose": "Detailed ticket-subject performance."
+        },
+        "monthly_trends.csv": {
+            "purpose": "Monthly trends based on purchase date."
+        },
+        "csat_analysis.csv": {
+            "purpose": "Customer satisfaction distribution."
+        },
+        "service_time_analysis.csv": {
+            "purpose": "Response-to-resolution duration distribution."
+        },
+        "ticket_type_priority.csv": {
+            "purpose": "Ticket type by priority heatmap data."
+        },
+        "ticket_type_channel.csv": {
+            "purpose": "Ticket type by support channel heatmap data."
+        },
+        "ticket_type_channel_csat.csv": {
+            "purpose": "Average CSAT by ticket type and channel."
+        },
+        "ticket_type_channel_service.csv": {
+            "purpose": "Average service time by ticket type and channel."
+        },
+        "customer_summary.csv": {
+            "purpose": "Anonymized customer-level analytics."
+        },
+        "repeat_customer_summary.csv": {
+            "purpose": "Single-ticket versus repeat-customer summary."
+        },
+        "insights.csv": {
+            "purpose": "Validated business insights from EDA."
+        },
+        "data_quality.csv": {
+            "purpose": "Data-quality and coverage indicators."
+        },
+        "visualization_catalog.csv": {
+            "purpose": "Planned dashboard visualizations."
+        },
+        "filter_summary.csv": {
+            "purpose": "Available dashboard filter dimensions."
+        },
+        "kpi_cards.csv": {
+            "purpose": "Primary KPI card definitions."
+        }
+    }
+}

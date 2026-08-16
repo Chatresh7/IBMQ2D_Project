@@ -1,0 +1,5 @@
+service_duration_category,ticket_count,percentage
+<= 2 hours,228,16.24
+2-6 hours,442,31.48
+6-12 hours,414,29.49
+> 12 hours,320,22.79

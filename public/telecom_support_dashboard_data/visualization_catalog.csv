@@ -1,0 +1,16 @@
+visual_id,section,visual,data_source
+V01,Overview,KPI Cards,dashboard_kpis
+V02,Overview,Ticket Status Distribution,dashboard_tickets
+V03,Overview,Priority Distribution,dashboard_priority
+V04,Overview,Ticket Volume by Channel,dashboard_channel
+V05,Overview,CSAT Distribution,dashboard_csat
+V06,Support,Channel Performance Scorecards,dashboard_channel
+V07,Support,CSAT by Channel,dashboard_channel
+V08,Support,Service Time by Channel,dashboard_channel
+V09,Issues,Ticket Type Distribution,dashboard_ticket_type
+V10,Issues,Ticket Type × Priority Heatmap,dashboard_ticket_type_priority
+V11,Product,Product Performance,dashboard_product
+V12,Trends,Ticket Volume by Purchase Month,dashboard_monthly
+V13,Trends,CSAT by Purchase Month,dashboard_monthly
+V14,Customer,Customer Ticket Frequency,dashboard_customer_summary
+V15,Data Quality,Data Quality Indicators,dashboard_quality

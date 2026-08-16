@@ -1,0 +1,7 @@
+card_id,metric,source
+K01,Total Tickets,dashboard_kpis
+K02,Closed Tickets,dashboard_kpis
+K03,Pending Tickets,dashboard_kpis
+K04,Average CSAT,dashboard_kpis
+K05,Average Service Time,dashboard_kpis
+K06,Service-Time Coverage,dashboard_kpis

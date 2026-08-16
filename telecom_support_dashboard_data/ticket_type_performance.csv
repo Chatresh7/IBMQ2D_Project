@@ -1,0 +1,6 @@
+ticket_type,total_tickets,closed_tickets,open_tickets,pending_tickets,pending_rate,rated_tickets,avg_csat,valid_service_tickets,avg_service_hours,resolution_rate,service_duration_coverage
+Billing Inquiry,1634,544,539,551,33.72,544,3.03,273,7.01,33.29,16.71
+Cancellation Request,1695,516,582,597,35.22,516,3.03,265,7.69,30.44,15.63
+Product Inquiry,1641,533,532,576,35.1,533,3.02,257,7.68,32.48,15.66
+Refund Request,1752,596,564,592,33.79,596,2.93,304,8.12,34.02,17.35
+Technical Issue,1747,580,602,565,32.34,580,2.96,305,7.37,33.2,17.46

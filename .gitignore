@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.env
+.env.*
+customer_support_tickets.csv

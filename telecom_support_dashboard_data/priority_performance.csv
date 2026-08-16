@@ -1,0 +1,5 @@
+ticket_priority,priority_rank,total_tickets,closed_tickets,open_tickets,pending_tickets,pending_rate,rated_tickets,avg_csat,valid_service_tickets,avg_service_hours,resolution_rate,service_duration_coverage
+Low,1,2063,644,696,723,35.05,644,3.05,334,7.95,31.22,16.19
+Medium,2,2192,694,727,771,35.17,694,2.98,341,7.17,31.66,15.56
+High,3,2085,705,704,676,32.42,705,2.98,355,8.07,33.81,17.03
+Critical,4,2129,726,692,711,33.4,726,2.96,374,7.15,34.1,17.57

@@ -1,0 +1,10 @@
+filter,unique_values,missing_values
+purchase_year,2,0
+purchase_month_name,12,0
+ticket_type,5,0
+ticket_subject,16,0
+ticket_priority,4,0
+ticket_channel,4,0
+product_purchased,42,0
+ticket_status,3,0
+customer_gender,3,0

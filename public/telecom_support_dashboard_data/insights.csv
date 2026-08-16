@@ -1,0 +1,27 @@
+Area,Metric,Entity,Value,Interpretation
+Channel,Highest CSAT,Chat,3.08,Best observed average CSAT among support channels.
+Channel,Lowest CSAT,Phone,2.95,Lowest observed average CSAT among support channels.
+Channel,Fastest Service,Phone,7.26,Lowest observed average response-to-resolution time.
+Channel,Slowest Service,Social Media,7.91,Highest observed average response-to-resolution time.
+Channel,Highest Pending Rate,Social Media,34.89,Highest share of tickets currently pending customer response.
+Ticket Type,Highest CSAT,Billing Inquiry,3.03,Highest observed average CSAT among ticket types.
+Ticket Type,Lowest CSAT,Refund Request,2.93,Lowest observed average CSAT among ticket types.
+Ticket Type,Fastest Service,Billing Inquiry,7.01,Lowest observed average response-to-resolution time.
+Ticket Type,Slowest Service,Refund Request,8.12,Highest observed average response-to-resolution time.
+Ticket Type,Highest Pending Rate,Cancellation Request,35.22,Highest share of tickets currently pending customer response.
+Product,Highest Ticket Volume,Canon Eos,240.0,Product generating the most support tickets.
+Product,Lowest CSAT,Fitbit Versa Smartwatch,2.54,Lowest observed product-level average CSAT.
+Product,Highest CSAT,Google Pixel,3.22,Highest observed product-level average CSAT.
+Product,Slowest Service,Lg Washing Machine,10.23,Highest observed average service time among products.
+Product,Fastest Service,Amazon Kindle,4.89,Lowest observed average service time among products.
+Ticket Subject,Lowest CSAT,Delivery problem,2.8,Lowest observed subject-level average CSAT.
+Ticket Subject,Highest CSAT,Installation support,3.18,Highest observed subject-level average CSAT.
+Ticket Subject,Slowest Service,Software bug,8.81,Highest observed subject-level average service time.
+Ticket Subject,Fastest Service,Delivery problem,6.85,Lowest observed subject-level average service time.
+Time,Highest Ticket Volume Month,2021-05,379.0,Highest monthly ticket volume based on purchase date.
+Time,Lowest Ticket Volume Month,2021-06,320.0,Lowest monthly ticket volume based on purchase date.
+Time,Highest CSAT Month,2020-07,3.29,Highest observed monthly CSAT based on purchase date.
+Time,Lowest CSAT Month,2021-02,2.68,Lowest observed monthly CSAT based on purchase date.
+Customer,Repeat Customers,Repeat Customer Group,139.0,Number of customers with more than one ticket.
+Customer,Single-ticket Customers,Single-ticket Customer Group,8181.0,Number of customers with exactly one ticket.
+Customer,Maximum Tickets per Customer,Highest-contact customer,4.0,Maximum number of tickets associated with one customer.

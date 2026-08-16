@@ -1,0 +1,5 @@
+ticket_channel,total_tickets,closed_tickets,open_tickets,pending_tickets,pending_rate,rated_tickets,avg_csat,high_csat_rate,low_csat_rate,valid_service_tickets,avg_service_hours,resolution_rate,service_duration_coverage
+Chat,2073,674,685,714,34.44,674,3.08,41.54,36.35,355,7.5,32.51,17.12
+Email,2143,720,701,722,33.69,720,2.96,39.58,42.08,374,7.62,33.6,17.45
+Phone,2132,691,736,705,33.07,691,2.95,38.49,41.24,327,7.26,32.41,15.34
+Social Media,2121,684,697,740,34.89,684,2.97,37.43,39.33,348,7.91,32.25,16.41
